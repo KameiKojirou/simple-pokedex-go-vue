@@ -63,6 +63,9 @@ const props = defineProps(['id','name','image','type1','type2'])
             <div class="badge bg-slate-500 text-white p-2" v-if="props.type1 == 'dragon' || props.type2 == 'dragon' ">
               Dragon
             </div>
+            <div class="badge bg-neutral-400 text-white p-2" v-if="props.type1 == 'normal' || props.type2 == 'normal' ">
+              Normal
+            </div>
             </div>
           </div>
           <br />

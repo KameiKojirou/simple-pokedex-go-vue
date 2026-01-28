@@ -89,6 +89,9 @@ onMounted(async () => {
             <div class="badge bg-slate-500 text-white p-2" v-if="pokemon.type1 == 'dragon' || pokemon.type2 == 'dragon' ">
               Dragon
             </div>
+            <div class="badge bg-neutral-400 text-white p-2" v-if="pokemon.type1 == 'normal' || pokemon.type2 == 'normal' ">
+              Normal
+            </div>
           </div>
           <p><strong>Total:</strong> {{ pokemon.total }}</p>
           <p><strong>HP:</strong> {{ pokemon.hp }}</p>
