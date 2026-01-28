@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import PokemonCard from '@/components/PokemonCard.vue'
+import TitleH from '@/components/TitleH.vue'
 import type { Pokemon } from '../models/pokemon'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue';
 
 const pokemon = ref<Pokemon[]>([])
 const defaultPokemon = ref<Pokemon[]>([])
@@ -12,11 +13,15 @@ onMounted(async () => {
 const search = ref('')
 const searchType1 = ref('')
 const searchType2 = ref('')
+const searchtypes = computed(() => {
+  return [searchType1.value, searchType2.value].filter(t => t !== '')
+})
 function searchPokemon() {
   // search by name or by type
   pokemon.value = defaultPokemon.value.filter(p => {
     const nameMatch = p.name.toLowerCase().includes(search.value.toLowerCase())
-    const typeMatch = p.type1.toLowerCase().includes(searchType1.value.toLowerCase()) && p.type2.toLowerCase().includes(searchType2.value.toLowerCase())
+    //  filter by type1 then further filter by type2
+    const typeMatch = searchtypes.value.every(t => p.type1 === t || p.type2 === t)
     return nameMatch && typeMatch
   })
 }
@@ -24,7 +29,7 @@ function searchPokemon() {
 
 <template>
   <div>
-    <h1 class="text-4xl font-bold my-4">Simple PokeDex!</h1>
+    <TitleH>Simple Pokédex</TitleH>
     <div class="flex flex-row gap-4">
       <input type="text" placeholder="Search..." class="input input-bordered w-full max-w-xs mb-4" v-model="search" v-on:keyup="searchPokemon" />
       <select class="select select-bordered w-full max-w-xs mb-4" v-model="searchType1" v-on:change="searchPokemon">

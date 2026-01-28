@@ -1,7 +1,8 @@
 <script lang="ts" setup>
+import TitleH from '@/components/TitleH.vue';
 </script>
 
 <template>
-  <h1>About Simple PokeDex</h1>
-  <p>A very simple pokedex with minimal features written in Vue and Go</p>
+  <TitleH>About</TitleH>
+  <p>A very simple pokédex with minimal features written in Vue and Go</p>
 </template>

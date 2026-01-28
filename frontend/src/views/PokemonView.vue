@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import type { Pokemon } from '../models/pokemon'
+import TitleH from '@/components/TitleH.vue';
 const route = useRoute()
 const pokemon = ref<Pokemon | null>(null)
 const loading = ref(true)
@@ -29,8 +30,8 @@ onMounted(async () => {
     <div v-if="loading" class="loading">Loading {{ name }}...</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else-if="!pokemon" class="not-found">Pokémon not found</div>
-
     <div v-else class="w-full flex flex-col gap-4 p-4 m-4">
+      <TitleH>Pokemon Details</TitleH>
       <RouterLink class="btn btn-primary" to="/">Back to PokeDex</RouterLink>
       <div class="flex flex-row gap-4 justify-between bg-base-300 p-4">
         <div class="flex flex-col gap-2 p-2">
