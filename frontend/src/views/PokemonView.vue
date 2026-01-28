@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import type { Pokemon } from '../models/pokemon'
 import TitleH from '@/components/TitleH.vue';
+import TypeBadges from '@/components/TypeBadges.vue';
 const route = useRoute()
 const pokemon = ref<Pokemon | null>(null)
 const loading = ref(true)
@@ -39,60 +40,7 @@ onMounted(async () => {
           <p><strong>ID:</strong> {{ pokemon.id }}</p>
           <div class="flex flex-row gap-2">
             <strong>Type:</strong>
-              <div class="badge bg-purple-500 text-white p-2" v-if="pokemon.type1 == 'poison' || pokemon.type2 == 'poison' ">
-                Poison
-              </div>
-              <div class="badge bg-red-500 text-white p-2" v-if="pokemon.type1 == 'fire' || pokemon.type2 == 'fire' ">
-                Fire
-              </div>
-              <div class="badge bg-blue-500 text-white p-2" v-if="pokemon.type1 == 'water' || pokemon.type2 == 'water' ">
-                Water
-              </div>
-              <div class="badge bg-green-500 text-white p-2" v-if="pokemon.type1 == 'grass' || pokemon.type2 == 'grass' ">
-                Grass
-              </div>
-              <div class="badge bg-yellow-500 text-white p-2" v-if="pokemon.type1 == 'electric' || pokemon.type2 == 'electric' ">
-                Electric
-              </div>
-              <div class="badge bg-amber-800 text-white p-2" v-if="pokemon.type1 == 'ground' || pokemon.type2 == 'ground' ">
-                Ground
-              </div>
-              <div class="badge bg-gray-500 text-white p-2" v-if="pokemon.type1 == 'rock' || pokemon.type2 == 'rock' ">
-                Rock
-              </div>
-              <div class="badge bg-pink-500 text-white p-2" v-if="pokemon.type1 == 'fairy' || pokemon.type2 == 'fairy' ">
-                Fairy
-              </div>
-              <div class="badge bg-black text-white p-2" v-if="pokemon.type1 == 'dark' || pokemon.type2 == 'dark' ">
-                Dark
-              </div>
-              <div class="badge bg-stone-500 text-white p-2" v-if="pokemon.type1 == 'steel' || pokemon.type2 == 'steel' ">
-                Steel
-              </div>
-              <div class="badge bg-cyan-500 text-white p-2" v-if="pokemon.type1 == 'ice' || pokemon.type2 == 'ice' ">
-                Ice
-              </div>
-              <div class="badge bg-sky-500 text-white p-2" v-if="pokemon.type1 == 'flying' || pokemon.type2 == 'flying' ">
-                Flying
-              </div>
-              <div class="badge bg-pink-700 text-white p-2" v-if="pokemon.type1 == 'psychic' || pokemon.type2 == 'psychic' ">
-                Psychic
-              </div>
-              <div class="badge bg-green-500 text-white p-2" v-if="pokemon.type1 == 'bug' || pokemon.type2 == 'bug' ">
-                Bug
-              </div>
-              <div class="badge bg-green-400 text-white p-2" v-if="pokemon.type1 == 'ghost' || pokemon.type2 == 'ghost' ">
-              Ghost
-            </div>
-            <div class="badge bg-amber-700 text-white p-2" v-if="pokemon.type1 == 'fighting' || pokemon.type2 == 'fighting' ">
-              Fighting
-            </div>
-            <div class="badge bg-slate-500 text-white p-2" v-if="pokemon.type1 == 'dragon' || pokemon.type2 == 'dragon' ">
-              Dragon
-            </div>
-            <div class="badge bg-neutral-400 text-white p-2" v-if="pokemon.type1 == 'normal' || pokemon.type2 == 'normal' ">
-              Normal
-            </div>
+            <TypeBadges :type1="pokemon.type1" :type2="pokemon.type2" />
           </div>
           <p><strong>Total:</strong> {{ pokemon.total }}</p>
           <p><strong>HP:</strong> {{ pokemon.hp }}</p>

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import PokemonCard from '@/components/PokemonCard.vue'
 import TitleH from '@/components/TitleH.vue'
+
 import type { Pokemon } from '../models/pokemon'
 import { ref, onMounted, computed } from 'vue';
 
